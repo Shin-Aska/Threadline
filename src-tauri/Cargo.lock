@@ -145,6 +145,26 @@ dependencies = [
  "serde_bytes",
  "serde_json",
  "thiserror 1.0.69",
+ "trait-variant",
+]
+
+[[package]]
+name = "atrium-api"
+version = "0.26.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b0b9945dc5f78b415822cd89a5b5823da949df1c6b698fcd3f9aa3a6f6631d92"
+dependencies = [
+ "atrium-common",
+ "atrium-xrpc",
+ "chrono",
+ "http",
+ "ipld-core",
+ "langtag",
+ "regex",
+ "serde",
+ "serde_bytes",
+ "serde_json",
+ "thiserror 1.0.69",
  "tokio",
  "trait-variant",
 ]
@@ -170,7 +190,7 @@ version = "0.1.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c11c7225bc15376200cbb81fb9c91a9ce8000edac76484dc636cca2ec200f673"
 dependencies = [
- "atrium-api",
+ "atrium-api 0.25.8",
  "atrium-common",
  "atrium-xrpc",
  "serde",
@@ -184,7 +204,7 @@ dependencies = [
 name = "atrium-oauth"
 version = "0.1.7"
 dependencies = [
- "atrium-api",
+ "atrium-api 0.26.0",
  "atrium-common",
  "atrium-identity",
  "atrium-xrpc",
@@ -4820,7 +4840,7 @@ name = "threadline"
 version = "1.1.2"
 dependencies = [
  "async-trait",
- "atrium-api",
+ "atrium-api 0.26.0",
  "atrium-common",
  "atrium-identity",
  "atrium-oauth",

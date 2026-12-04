@@ -31,7 +31,7 @@ name = "atrium_oauth"
 path = "src/lib.rs"
 
 [dependencies.atrium-api]
-version = "0.25.8"
+version = "0.26.0"
 features = ["agent"]
 default-features = false
 
@@ -100,7 +100,7 @@ default-features = false
 version = "0.1.2"
 
 [dev-dependencies.atrium-api]
-version = "0.25.8"
+version = "0.26.0"
 features = ["bluesky"]
 default-features = false
 
