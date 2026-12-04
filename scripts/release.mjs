@@ -31,7 +31,9 @@ switch (process.argv[2]) {
     const files = readdirSync(root, { recursive: true, withFileTypes: true }).filter(entry => entry.isFile()).map(entry => path.join(entry.parentPath, entry.name));
     mkdirSync("release-assets", { recursive: true });
     for (const extension of formats[platform]) {
-      const matches = files.filter(file => file.endsWith(`.${extension}`));
+      // Tauri stores linuxdeploy's own AppImages under appimage/tools.
+      const matches = files.filter(file => file.endsWith(`.${extension}`)
+        && (extension !== "AppImage" || path.dirname(file) === path.join(root, "appimage")));
       ensure(matches.length === 1, `Expected one ${extension} installer, found ${matches.length}`);
       copyFileSync(matches[0], path.join("release-assets", filename(platform, extension)));
     }
