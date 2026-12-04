@@ -19,7 +19,7 @@ tauri-build = { version = "~2.8.0", features = [] }
 
 [dependencies]
 async-trait = "0.1"
-atrium-api = { version = "0.25.8", default-features = false }
+atrium-api = { version = "0.26.0", default-features = false }
 atrium-common = "0.1.4"
 atrium-identity = "0.1.9"
 atrium-oauth = { version = "0.1.7", default-features = false, features = ["reqwest"] }
