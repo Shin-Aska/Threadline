@@ -88,6 +88,11 @@ jobs:
           BUNDLES: ${{ matrix.bundles }}
           APPIMAGE_EXTRACT_AND_RUN: '1'
         run: npm run tauri -- build --ci --bundles "$BUNDLES" -- --locked
+      - name: Finalize and audit AppImage
+        if: runner.os == 'Linux'
+        run: |
+          image=$(find src-tauri/target/release/bundle/appimage -maxdepth 1 -name 'Threadline*.AppImage' -print -quit)
+          bash scripts/finalize-appimage.sh "$image"
       - name: Collect installers
         env:
           RELEASE_PLATFORM: ${{ matrix.platform }}
