@@ -86,7 +86,7 @@ version = "0.2.6"
 version = "1.0.125"
 
 [dependencies.sha2]
-version = "0.10.8"
+version = "0.11.3"
 
 [dependencies.thiserror]
 version = "1.0"
