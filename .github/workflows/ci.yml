@@ -72,5 +72,5 @@ jobs:
       - name: Audit and start packaged AppImage
         run: |
           image=$(find src-tauri/target/release/bundle/appimage -maxdepth 1 -name 'Threadline*.AppImage' -print -quit)
-          scripts/audit-appimage.sh "$image"
+          bash scripts/finalize-appimage.sh "$image"
           scripts/smoke-appimage.sh "$image"
